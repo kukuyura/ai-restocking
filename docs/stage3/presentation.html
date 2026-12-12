@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Полка.AI — защита бизнес-кейса</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --ink: #1c241c;
+      --muted: #5c675c;
+      --card: #fffdf8;
+      --line: #d5d0c4;
+      --accent: #2f5d50;
+      --accent-2: #b85c38;
+      --chip: #e7efe9;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    body {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(47, 93, 80, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(184, 92, 56, 0.08), transparent 36%);
+    }
+    .deck {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .slide {
+      display: none;
+      width: min(1100px, 100%);
+      min-height: min(620px, calc(100vh - 96px));
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 40px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide.active { display: block; animation: in .25s ease; }
+    @keyframes in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 8px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; }
+    h1 { font-size: 42px; letter-spacing: -0.03em; }
+    h2 { font-size: 30px; letter-spacing: -0.02em; }
+    p, li { font-size: 18px; line-height: 1.45; color: var(--ink); }
+    .muted { color: var(--muted); }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .box {
+      background: #f7f4ee;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .box strong { display: block; margin-bottom: 6px; color: var(--accent); }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+    li { margin: 6px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 8px 6px;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .footer {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .nav {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+    button {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    .brand { font-size: 56px; letter-spacing: -0.04em; margin: 8px 0 8px; }
+    .role { font-size: 14px; color: var(--muted); }
+    .tiny { font-size: 14px; color: var(--muted); }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      background: var(--chip);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .mermaid-lite {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      background: #f7f4ee;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 860px) {
+      .slide { padding: 28px 22px 56px; min-height: auto; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      h1, .brand { font-size: 32px; }
+      h2 { font-size: 24px; }
+      p, li { font-size: 16px; }
+      .footer { left: 22px; right: 22px; }
+    }
+    @media print {
+      body { background: white; }
+      .nav { display: none; }
+      .slide {
+        display: block !important;
+        page-break-after: always;
+        min-height: 100vh;
+        border: none;
+        border-radius: 0;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <!-- 1 -->
+    <section class="slide active" data-title="Титул">
+      <div class="eyebrow">Командный проект · кейс 5</div>
+      <div class="brand">Полка.AI</div>
+      <p class="muted">Черновик закупки скоропорта для несетевых магазинов у дома</p>
+      <div class="grid-4" style="margin-top:28px">
+        <div class="box"><strong>У1 · Product Lead</strong><div>Иванов Даниил</div><div class="role">продукт, One Page</div></div>
+        <div class="box"><strong>У2 · Research</strong><div>[ФИО]</div><div class="role">рынок, сегменты</div></div>
+        <div class="box"><strong>У3 · Tech Lead</strong><div>[ФИО]</div><div class="role">архитектура, API, БД, стек</div></div>
+        <div class="box"><strong>У4 · Business</strong><div>[ФИО]</div><div class="role">экономика, GTM, питч</div></div>
+      </div>
+      <div class="footer"><span>Защита бизнес-кейса · декабрь 2026</span><span>1 / 12</span></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" data-title="Проблема">
+      <div class="eyebrow">Проблема</div>
+      <h2>Заявку собирают «на глаз» — и платят за ошибки</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li>Владелец магазина у дома заказывает скоропорт каждые 2–4 дня до отсечки поставщика.</li>
+            <li>Excel и учёт считают среднее, путают пустую полку со слабым спросом и молчат про «грязные» остатки.</li>
+            <li>Цена ошибки: пустая полка в пик или списание просрочки.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>Почему сейчас острее</strong>
+          Дорогие оборотные деньги, рост минимальных партий поставщиков, электронный учёт уже есть — а понятного расчёта заказа нет.
+        </div>
+      </div>
+      <div class="footer"><span>Полка.AI</span><span>2 / 12</span></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" data-title="Рынок и ЦА">
+      <div class="eyebrow">Рынок и аудитория</div>
+      <h2>Фокус MVP: магазин у дома со скоропортом</h2>
+      <div class="grid-2">
+        <div>
+          <p><strong>Кто:</strong> несетевая точка, 150–300+ SKU, без техкарт, заказ раз в 2–4 дня.</p>
+          <p><strong>Позже:</strong> кофейни/пекарни (техкарты), широкая матрица и аптеки.</p>
+          <ul>
+            <li>Учётка: сотни–тысячи ₽/мес, слабый расчёт заказа</li>
+            <li>Тяжёлые SCM: от ~130 000 ₽/мес</li>
+            <li>Заменитель: Excel + советы торгового представителя</li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>Ориентир рынка (допущение)</strong>
+          SAM ~24 300 точек / ~729 млн ₽/год при ARPU 2 500 ₽/мес за точку. Доля сегмента MVP — на полевую проверку.
+        </div>
+      </div>
+      <div class="footer"><span>Полка.AI</span><span>3 / 12</span></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" data-title="Решение">
+      <div class="eyebrow">Решение</div>
+      <h2>Понятный черновик заявки за 5–10 минут</h2>
+      <div class="flow">
+        <span class="chip">загрузка выгрузки</span>
+        <span class="chip">подозрительные остатки</span>
+        <span class="chip">топ 15–30 рисков</span>
+        <span class="chip">правка черновика</span>
+        <span class="chip">Excel / мессенджер</span>
+      </div>
+      <div class="grid-3" style="margin-top:20px">
+        <div class="box"><strong>1. Риски + черновик</strong>С учётом фасовки и мин. суммы заказа</div>
+        <div class="box"><strong>2. Прозрачность</strong>Строка «почему столько» по правилам, не чёрный ящик</div>
+        <div class="box"><strong>3. Решение за человеком</strong>Без автоотправки; пробный период 30 дней</div>
+      </div>
+      <p class="tiny" style="margin-top:16px">Нейросеть в MVP не используем. Вход: МойСклад / 1С:Розница, 1 или 2 файла.</p>
+      <div class="footer"><span>Полка.AI</span><span>4 / 12</span></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" data-title="Архитектура">
+      <div class="eyebrow">Архитектура</div>
+      <h2>Простой сервис + фоновый расчёт</h2>
+      <div class="grid-2">
+        <div>
+          <p>Сравнивали: простой сервис / микросервисы / serverless. Выбран простой сервис.</p>
+          <ul>
+            <li>Сайт → сервер → база и файлы</li>
+            <li>Очередь задач на разбор файла и расчёт</li>
+            <li>Данные магазинов разделены</li>
+            <li>Подходит для пилота и низкой цены</li>
+          </ul>
+        </div>
+        <div class="mermaid-lite">Владелец
+  → Сайт
+  → Сервер
+  → База + файлы
+  → Фоновая задача
+     (парсинг → расчёт → черновик)</div>
+      </div>
+      <div class="footer"><span>Полка.AI</span><span>5 / 12</span></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide" data-title="API">
+      <div class="eyebrow">API</div>
+      <h2>Операции под сценарий к отсечке</h2>
+      <table>
+        <thead><tr><th>Сценарий</th><th>Операции</th></tr></thead>
+        <tbody>
+          <tr><td>Вход / trial 30 дней</td><td>register, login, me</td></tr>
+          <tr><td>Загрузка</td><td>upload-sets + файлы → job</td></tr>
+          <tr><td>Аномалии остатков</td><td>список + правка человеком</td></tr>
+          <tr><td>Риски и черновик</td><td>risks, draft, правка строк</td></tr>
+          <tr><td>«В пути»</td><td>из прошлых черновиков; снятие кнопкой «принято»</td></tr>
+          <tr><td>Экспорт</td><td>Excel или текст для мессенджера</td></tr>
+        </tbody>
+      </table>
+      <div class="footer"><span>Полка.AI</span><span>6 / 12</span></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide" data-title="База данных">
+      <div class="eyebrow">Схема БД</div>
+      <h2>Сущности под тот же сценарий</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li><strong>Tenant / Store / User</strong> — аккаунт и точка</li>
+            <li><strong>Supplier / Sku / SkuConstraint</strong> — правила закупки</li>
+            <li><strong>UploadSet / File / Job</strong> — загрузка и фон</li>
+            <li><strong>SalesFact / StockSnapshot</strong> — нормализованные данные</li>
+            <li><strong>Calculation / Anomaly / RiskItem</strong> — результат</li>
+            <li><strong>DraftOrder / DraftLine / ExportEvent</strong> — заявка</li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>Связи</strong>
+          Магазин → много загрузок и черновиков.<br/>
+          Один расчёт → один черновик → много строк.<br/>
+          Везде привязка к tenant, чтобы данные клиентов не смешивались.
+        </div>
+      </div>
+      <div class="footer"><span>Полка.AI</span><span>7 / 12</span></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide" data-title="Стек">
+      <div class="eyebrow">Технологии</div>
+      <h2>TypeScript end-to-end</h2>
+      <div class="grid-3">
+        <div class="box"><strong>Сайт</strong>React + Vite</div>
+        <div class="box"><strong>Сервер и фон</strong>Node.js + Fastify + очередь в Postgres</div>
+        <div class="box"><strong>Данные</strong>PostgreSQL + S3-совместимое хранилище</div>
+      </div>
+      <p style="margin-top:18px">Сравнивали с Python+React и serverless по 6 критериям мануала. TypeScript выиграл по скорости MVP, стоимости и одному языку для команды. Нейросеть в стек MVP не входит.</p>
+      <div class="footer"><span>Полка.AI</span><span>8 / 12</span></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide" data-title="Экономика">
+      <div class="eyebrow">Экономика</div>
+      <h2>2 500 ₽ / точка / мес · без нейросети</h2>
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead><tr><th>Базовый сценарий</th><th>Ориентир</th></tr></thead>
+            <tbody>
+              <tr><td>Плюс по месяцу</td><td>с 13-го месяца</td></tr>
+              <tr><td>Возврат вложений</td><td>~25-й месяц</td></tr>
+              <tr><td>Подготовка до запуска</td><td>~818 тыс. ₽</td></tr>
+              <tr><td>Пиковая потребность в деньгах</td><td>~2,01 млн ₽ с запасом</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box">
+          <strong>Техзатраты</strong>
+          Облако/серверы ~14 000 ₽/мес на старте (бюджетная ступень).<br/>
+          Главный риск стоимости — расползание форматов выгрузок → в MVP только 1–2.
+        </div>
+      </div>
+      <p class="tiny">Цифры — расчётный сценарий финмодели, не факт продаж.</p>
+      <div class="footer"><span>Полка.AI</span><span>9 / 12</span></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-title="GTM">
+      <div class="eyebrow">Запуск и метрики</div>
+      <h2>Узкий пилот: личные продажи + помощь при подключении</h2>
+      <div class="grid-2">
+        <div>
+          <p>Один город, сначала один формат (МойСклад). Волна: 120 контактов → 30 тестов → ≥9 оплат.</p>
+          <ul>
+            <li>Успех: ≥6 регулярно платящих; CAC ≤6–7 тыс. ₽</li>
+            <li>Подключение ≤45 мин; поддержка ≤15 мин / платящий клиент-мес</li>
+            <li>При провале — стоп расширение, чиним причину, узкая повторная проверка</li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>Два сценария</strong>
+          <em>Подтвердилось:</em> ещё волны + тест рекомендаций интеграторов.<br/><br/>
+          <em>Опровергнуто:</em> не масштабируем; правим данные/сценарий/цену точечно.
+        </div>
+      </div>
+      <div class="footer"><span>Полка.AI</span><span>10 / 12</span></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-title="Вклад">
+      <div class="eyebrow">Личный вклад</div>
+      <h2>Что сделал каждый</h2>
+      <div class="grid-4">
+        <div class="box">
+          <strong>Product · Иванов Даниил</strong>
+          Сегменты, гипотеза, ЦП, паспорт MVP, сборка One Page, координация этапов.
+        </div>
+        <div class="box">
+          <strong>Research · [ФИО]</strong>
+          Структура и план исследования, контекст рынка, источники, поддержка GTM-метрик.
+        </div>
+        <div class="box">
+          <strong>Tech · [ФИО]</strong>
+          Архитектура, API, схема БД, стек TypeScript, решения MVP, техриски и драйверы затрат в One Page.
+        </div>
+        <div class="box">
+          <strong>Business · [ФИО]</strong>
+          Риски 1.7, финмодель на 3 года, GTM и метрики, упаковка питча.
+        </div>
+      </div>
+      <div class="footer"><span>Полка.AI</span><span>11 / 12</span></div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-title="Итог">
+      <div class="eyebrow">Итог</div>
+      <h2>Один продукт: ценность → техника → экономика</h2>
+      <div class="grid-3">
+        <div class="box"><strong>Продукт</strong>Черновик закупки скоропорта с объяснением и человеком в контуре</div>
+        <div class="box"><strong>Техника</strong>Простой TS-сервис, API и БД под сценарий, без нейросети в MVP</div>
+        <div class="box"><strong>Бизнес</strong>2 500 ₽, 30 дней теста, узкий пилот, считаемая юнит-экономика</div>
+      </div>
+      <p style="margin-top:22px">Следующий шаг команды: репетиция видеопитча ≤10 минут и сборка финального архива.</p>
+      <div class="footer"><span>Полка.AI</span><span>12 / 12</span></div>
+    </section>
+  </div>
+
+  <div class="nav">
+    <button type="button" id="prev">←</button>
+    <button type="button" id="next">→</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    let i = 0;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    }
+    document.getElementById("prev").onclick = () => show(i - 1);
+    document.getElementById("next").onclick = () => show(i + 1);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); show(i + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+    });
+  </script>
+</body>
+</html>
