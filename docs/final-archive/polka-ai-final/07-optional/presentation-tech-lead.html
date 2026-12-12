@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Полка.AI — вклад Tech Lead · Кулев Ю. А.</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --ink: #1c241c;
+      --muted: #5c675c;
+      --card: #fffdf8;
+      --line: #d5d0c4;
+      --accent: #2f5d50;
+      --accent-2: #b85c38;
+      --chip: #e7efe9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    body {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(47, 93, 80, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(184, 92, 56, 0.08), transparent 36%);
+    }
+    .deck { height: 100%; display: grid; place-items: center; padding: 24px; }
+    .slide {
+      display: none; width: min(1100px, 100%); min-height: min(620px, calc(100vh - 96px));
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 40px 48px; position: relative; overflow: hidden;
+    }
+    .slide.active { display: block; animation: in .25s ease; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .slide::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 8px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+    h1, h2 { margin: 0 0 12px; line-height: 1.15; letter-spacing: -0.02em; }
+    h1 { font-size: 40px; }
+    h2 { font-size: 28px; }
+    p, li { font-size: 18px; line-height: 1.45; }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+    li { margin: 6px 0; }
+    .eyebrow {
+      display: inline-block; margin-bottom: 14px; padding: 6px 10px; border-radius: 999px;
+      background: var(--chip); color: var(--accent); font-size: 13px; font-weight: 650;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .muted { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .box {
+      background: #f7f4ee; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+    }
+    .box strong { display: block; margin-bottom: 6px; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px 6px; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .footer {
+      position: absolute; left: 48px; right: 48px; bottom: 22px;
+      display: flex; justify-content: space-between; color: var(--muted); font-size: 13px;
+    }
+    .nav { position: fixed; right: 18px; bottom: 18px; display: flex; gap: 8px; z-index: 5; }
+    button {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      border-radius: 999px; padding: 10px 14px; cursor: pointer; font-weight: 600;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px; line-height: 1.4; white-space: pre-wrap;
+      background: #f7f4ee; border-radius: 12px; padding: 14px; border: 1px solid var(--line);
+    }
+    .chip {
+      display: inline-block; background: var(--chip); border-radius: 999px;
+      padding: 8px 12px; font-size: 14px; font-weight: 600; color: var(--accent); margin: 4px 4px 0 0;
+    }
+    @media (max-width: 860px) {
+      .slide { padding: 28px 22px 56px; min-height: auto; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 30px; } h2 { font-size: 22px; }
+      .footer { left: 22px; right: 22px; }
+    }
+    @media print {
+      .nav { display: none; }
+      .slide { display: block !important; page-break-after: always; min-height: 100vh;
+        border: none; border-radius: 0; animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <section class="slide active">
+      <div class="eyebrow">Tech Lead / Systems Analyst</div>
+      <h1>Кулев Юрий Антонович</h1>
+      <p class="muted">Полка.AI — техническая часть бизнес-кейса</p>
+      <div class="grid-3" style="margin-top:28px">
+        <div class="box"><strong>Архитектура</strong>Простой сервис + фоновый расчёт</div>
+        <div class="box"><strong>API и база</strong>Сценарий заявки к отсечке</div>
+        <div class="box"><strong>Стек</strong>TypeScript · без нейросети в MVP</div>
+      </div>
+      <div class="footer"><span>Личная часть питча</span><span>1 / 6</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Архитектура</div>
+      <h2>Простой сервис — не микросервисы</h2>
+      <div class="grid-2">
+        <div>
+          <p>Сравнил три варианта и выбрал простой сервис:</p>
+          <ul>
+            <li>сайт + один сервер + база + файлы</li>
+            <li>фоновая задача на разбор выгрузки и расчёт</li>
+            <li>данные разных магазинов разделены</li>
+          </ul>
+          <p class="muted">Микросервисы и serverless отклонил: для MVP дорого и хрупко на длинном разборе файлов.</p>
+        </div>
+        <div class="mono">Владелец
+ → Сайт
+ → Сервер
+ → База + файлы
+ → Фоновая задача
+    парсинг → расчёт → черновик</div>
+      </div>
+      <div class="footer"><span>Кулев Ю. А.</span><span>2 / 6</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">API</div>
+      <h2>Операции под сценарий к отсечке</h2>
+      <table>
+        <thead><tr><th>Сценарий</th><th>Что делает API</th></tr></thead>
+        <tbody>
+          <tr><td>Загрузка</td><td>файл(ы) → задача в фоне</td></tr>
+          <tr><td>Подозрительные остатки</td><td>показ + правка человеком (без блокировки)</td></tr>
+          <tr><td>Риски и черновик</td><td>топ позиций, редактирование количеств</td></tr>
+          <tr><td>«В пути»</td><td>из прошлых черновиков; снятие кнопкой «принято»</td></tr>
+          <tr><td>Экспорт</td><td>Excel или текст для мессенджера</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:14px">Финальную заявку всегда утверждает человек.</p>
+      <div class="footer"><span>Кулев Ю. А.</span><span>3 / 6</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">База данных</div>
+      <h2>Сущности = тот же пользовательский путь</h2>
+      <div class="grid-2">
+        <ul>
+          <li><strong>Tenant / Store / User</strong> — аккаунт и точка</li>
+          <li><strong>Supplier / Sku / ограничения</strong> — фасовка, отсечка, мин. сумма</li>
+          <li><strong>Upload / Job</strong> — загрузка и фон</li>
+          <li><strong>Sales / Stock</strong> — нормализованные факты</li>
+          <li><strong>Calculation / Anomaly / Risk</strong> — результат расчёта</li>
+          <li><strong>Draft / Export</strong> — черновик и выгрузка заявки</li>
+        </ul>
+        <div class="box">
+          <strong>Зачем так</strong>
+          Схема совпадает с API и экранами MVP. Нет лишних сущностей «на вырост»: без партий FIFO, без ролей сменщиков, без автоотправки поставщику.
+        </div>
+      </div>
+      <div class="footer"><span>Кулев Ю. А.</span><span>4 / 6</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Стек</div>
+      <h2>TypeScript end-to-end</h2>
+      <div class="grid-3">
+        <div class="box"><strong>Сайт</strong>React + Vite</div>
+        <div class="box"><strong>Сервер и фон</strong>Node.js + Fastify + очередь в Postgres</div>
+        <div class="box"><strong>Данные</strong>PostgreSQL + файловое хранилище</div>
+      </div>
+      <p style="margin-top:18px">Сравнивал с Python+React и serverless по 6 критериям. TypeScript — один язык, быстрее MVP, дешевле на пилоте.</p>
+      <p><span class="chip">нейросеть в MVP = 0 ₽</span><span class="chip">цифры по правилам программы</span></p>
+      <div class="footer"><span>Кулев Ю. А.</span><span>5 / 6</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Личный вклад</div>
+      <h2>Что сделал я</h2>
+      <ul>
+        <li>Закрыл решения MVP для техники (экспорт, «в пути», trial 30 дней, без нейросети и др.).</li>
+        <li>Выбрал архитектуру и стек, описал API и схему БД.</li>
+        <li>Обновил One Page: техриски и статьи затрат для финмодели.</li>
+        <li>Подготовил техслайды и текст выступления для защиты.</li>
+      </ul>
+      <div class="box" style="margin-top:18px">
+        <strong>На защите говорю</strong>
+        «Считаем обычными правилами, не нейросетью. Простой сервис на TypeScript. Excel и мессенджер на выходе. „В пути“ помним из прошлых черновиков до кнопки „принято“.»
+      </div>
+      <div class="footer"><span>Кулев Юрий Антонович · Tech Lead</span><span>6 / 6</span></div>
+    </section>
+  </div>
+
+  <div class="nav">
+    <button type="button" id="prev">←</button>
+    <button type="button" id="next">→</button>
+  </div>
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    let i = 0;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    }
+    document.getElementById("prev").onclick = () => show(i - 1);
+    document.getElementById("next").onclick = () => show(i + 1);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); show(i + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+    });
+  </script>
+</body>
+</html>
